@@ -10,8 +10,23 @@ import foxes.constants as FC
 
 class RotorWD(WakeFrame):
     """
-    Align the first axis for each rotor with the
-    local normalized wind direction.
+    Straight wakes following the wind direction at the rotor.
+
+    The wake propagates in a straight line parallel to the wind direction
+    measured at the centre of the wake-causing rotor. This is the default
+    wake frame and is suitable for spatially homogeneous background flows.
+
+    .. warning::
+        For cases with spatially heterogeneous background flow, use
+        :class:`Streamlines2D` instead. Straight wakes in heterogeneous
+        flow can cause incorrect downwind turbine ordering and wrong
+        wake coordinate calculations.
+
+    The coordinate system is:
+
+    - ``x``: along the wind direction (downwind distance),
+    - ``z``: vertical (height difference from hub height),
+    - ``y``: horizontal, perpendicular to wind direction (= ``z`` × ``x``).
 
     Attributes
     ----------

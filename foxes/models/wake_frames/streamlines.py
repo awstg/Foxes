@@ -12,7 +12,20 @@ import foxes.constants as FC
 
 class Streamlines2D(WakeFrame):
     """
-    Streamline following wakes
+    Streamline (or streakline) following wakes for steady-state flows.
+
+    The wake propagates along streamlines of the background flow field,
+    computed by following the local wind direction in 2D horizontal steps.
+    This is the recommended wake frame for cases with spatially heterogeneous
+    background flow, as it correctly determines the downwind turbine order
+    and wake propagation path in such conditions.
+
+    The coordinate system is:
+
+    - ``x``: distance along the streamline (downwind distance),
+    - ``z``: vertical (height difference from hub height),
+    - ``y``: perpendicular to the streamline in the horizontal plane
+      (= ``z`` × ``x``).
 
     Notes
     -----

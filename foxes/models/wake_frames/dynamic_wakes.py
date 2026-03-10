@@ -10,7 +10,20 @@ import foxes.constants as FC
 
 class DynamicWakes(WakeFrame):
     """
-    Dynamic wakes for any kind of timeseries states.
+    Dynamic flow following wakes for any kind of timeseries states.
+
+    The wake propagates along the trajectory defined by advecting with the
+    spatially inhomogeneous background wind field over time. Each target point
+    is traced backwards in time using the local wind vector at each position,
+    so the wake coordinates correctly account for both spatial and temporal
+    variations in wind direction and speed. This is suitable for timeseries
+    data with spatially heterogeneous wind fields.
+
+    The coordinate system is:
+
+    - ``x``: distance along the advection path (downwind distance),
+    - ``z``: vertical (height difference from hub height),
+    - ``y``: perpendicular to the advection direction (= ``z`` × ``x``).
 
     Attributes
     ----------
