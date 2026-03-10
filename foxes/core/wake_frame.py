@@ -15,12 +15,22 @@ class WakeFrame(Model):
     """
     Abstract base class for wake frames.
 
-    Wake frames translate global coordinates into
-    wake frame coordinates, which are then evaluated
-    by wake models.
+    Wake frames determine the path of wake propagation, for example
+    parallel to the wind direction at the rotor, or along a streamline,
+    and the local coordinate system that follows the centreline of the wake.
 
-    They are also responsible for the calculation of
-    the turbine evaluation order.
+    Wake frames also determine the downwind order of the turbines, so
+    choosing straight wakes for cases with spatially heterogeneous background
+    flow can cause wrong results in multiple ways.
+
+    The wake coordinates are defined as follows:
+
+    - The origin is at the rotor centre,
+    - the ``x`` coordinate follows the centreline path of the wake,
+    - the ``z`` coordinate starts pointing upwards at the rotor, then follows
+      the centreline orthogonally,
+    - the ``y`` coordinate closes the right-handed coordinate frame, i.e., it
+      follows from the cross product of ``z`` with ``x``.
 
     Attributes
     ----------

@@ -11,7 +11,20 @@ import foxes.constants as FC
 
 class Timelines(WakeFrame):
     """
-    Dynamic wakes for spatially uniform timeseries states.
+    Dynamic flow following wakes for spatially homogeneous timeseries states.
+
+    The wake propagates along the trajectory defined by advecting with the
+    spatially uniform background wind field over time. Each target point is
+    traced backwards in time to find the wake-causing turbine state, so the
+    wake coordinates account for the time-varying wind direction and speed.
+    This is suitable for timeseries data where the wind field is spatially
+    uniform but varies in time.
+
+    The coordinate system is:
+
+    - ``x``: distance along the advection path (downwind distance),
+    - ``z``: vertical (height difference from hub height),
+    - ``y``: perpendicular to the advection direction (= ``z`` × ``x``).
 
     Attributes
     ----------

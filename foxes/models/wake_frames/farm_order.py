@@ -8,12 +8,17 @@ from .rotor_wd import RotorWD
 
 class FarmOrder(WakeFrame):
     """
-    Invokes turbine ordering as defined
-    by the wind farm.
+    Wake frame that uses the turbine ordering as defined by the wind farm.
 
-    Warning: This is for testing purposes only, and in general
-    only gives correct calculation results when used
-    in an iterative algorithm.
+    This wake frame preserves the turbine index ordering defined in the farm
+    layout, instead of computing a downwind-based order. It delegates wake
+    coordinate calculations to a base wake frame (default: :class:`RotorWD`).
+
+    .. warning::
+        This wake frame is intended for testing purposes only. It gives
+        correct calculation results only when used in an iterative algorithm,
+        because the farm-defined order may not match the true downwind order
+        for all wind directions.
 
     Attributes
     ----------

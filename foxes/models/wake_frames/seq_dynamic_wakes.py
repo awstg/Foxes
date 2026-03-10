@@ -13,7 +13,23 @@ from .farm_order import FarmOrder
 
 class SeqDynamicWakes(FarmOrder):
     """
-    Dynamic wakes for the sequential algorithm.
+    Dynamic flow following wakes for the sequential algorithm.
+
+    Similar to :class:`DynamicWakes`, the wake propagates along the trajectory
+    defined by advecting with the background wind field over time. However,
+    this implementation evaluates states sequentially (one at a time), which
+    is slower but avoids state-chunking issues. Use this when
+    :class:`DynamicWakes` cannot be applied due to state dependencies.
+
+    .. caution::
+        This wake frame is slow because it cannot use state chunking. Prefer
+        :class:`DynamicWakes` when possible.
+
+    The coordinate system is:
+
+    - ``x``: distance along the advection path (downwind distance),
+    - ``z``: vertical (height difference from hub height),
+    - ``y``: perpendicular to the advection direction (= ``z`` × ``x``).
 
     Attributes
     ----------
